@@ -1,0 +1,595 @@
+
+/* ========================================
+   PLAY PAGE — BASE
+======================================== */
+body.play {
+    margin: 0;
+    overflow: hidden;
+    background: #8f2410;   /* sebelumnya #1599f6 */
+    font-family: "Press Start 2P";
+}
+
+html {
+    background: #8f2410;
+}
+
+/* ========================================
+   GAME SCREEN
+======================================== */
+
+.play .game-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* ========================================
+   WORLD & BACKGROUND
+======================================== */
+
+.play .world {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 400vw;
+    height: 100%;
+    transform: translateX(0);
+    will-change: transform;
+}
+
+.play .landscape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("image/background/bgplay-long.webp");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: left top;
+}
+
+/* ========================================
+   JOURNEY HEADING — FIXED ON SCREEN
+======================================== */
+
+body.play > .journey-heading {
+    position: fixed !important;
+    top: 2.5vh !important;
+    left: 50vw !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+
+    z-index: 99999 !important;
+    width: max-content;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 13px 25px;
+
+    color: #fff7d8;
+    background: linear-gradient(#b9652e, #783518);
+    border: 5px solid #4b261b;
+    outline: 3px solid #e6b65a;
+    border-radius: 12px;
+
+    font-size: clamp(14px, 2vw, 27px);
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+
+    text-shadow: 3px 3px #532a20;
+    box-shadow: 0 5px 0 #422019;
+    pointer-events: none;
+}
+
+.play .journey-heading::before,
+.play .journey-heading::after {
+    content: "✦";
+    color: #ffe38b;
+    padding: 0 12px;
+}
+
+/* ========================================
+   JOURNEY CARDS
+======================================== */
+
+.play .milestone {
+    position: absolute;
+    top: 18%;
+
+    width: 27vw;
+    min-height: clamp(180px, 26vh, 280px);
+    box-sizing: border-box;
+    padding: 18px 16px 16px;
+
+    border: 5px solid #b87937;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #fff9df, #f4d9a1);
+    box-shadow:
+        inset 0 0 0 4px #fff0c9,
+        0 8px 0 #74421e,
+        0 0 0 3px #fff1bf;
+
+    color: #163765;
+    overflow: visible;
+}
+
+.play .milestone::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 2px dashed #d5a65b;
+    border-radius: 7px;
+    pointer-events: none;
+}
+
+/* Tahun */
+.play .year {
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 8px 14px;
+    background: #9a3e20;
+    border: 3px solid #f7c86b;
+    border-radius: 9px;
+
+    color: white;
+    font-size: clamp(12px, 1.15vw, 17px);
+    white-space: nowrap;
+    z-index: 2;
+}
+
+/* Gambar kartu */
+.play .milestone img {
+    display: block;
+    width: 100%;
+    height: clamp(58px, 9vh, 95px);
+    box-sizing: border-box;
+    object-fit: cover;
+
+    border: 3px solid #d5a65b;
+    border-radius: 5px;
+    margin: 5px auto 13px;
+
+    image-rendering: pixelated;
+}
+
+/* Judul kartu */
+.play .milestone h2 {
+font-family: "Press Start 2P";
+    font-size: clamp(14px, 1.25vw, 19px);
+    line-height: 1.25;
+    text-align: center;
+    margin: 8px 0 10px;
+}
+
+/* Deskripsi kartu */
+.play .milestone p {
+    font-family: Arial, sans-serif;
+    font-size: clamp(12px, 1.02vw, 16px);
+    line-height: 1.35;
+    margin: 0;
+}
+
+/* ========================================
+   JOURNEY FADE
+   Kartu pertama jelas, sisanya samar
+======================================== */
+
+.play .milestone {
+    opacity: 0.30;
+    filter: saturate(0.38);
+}
+
+.play .milestone:first-of-type {
+    opacity: 1;
+    filter: none;
+}
+
+.play .world > .milestone:nth-of-type(-n+2) {
+    opacity: 1;
+    filter: none;
+}
+
+/* Gambar kartu masa depan */
+.play .milestone.future img {
+    object-fit: contain;
+    background: #d9eaff;
+    padding: 8px;
+}
+
+/* ========================================
+   JOURNEY CONNECTING LINE
+======================================== */
+
+.play .journey-line {
+    position: absolute;
+    top: 31.5%;
+    height: 4px;
+
+    background: #fff3b0;
+    border: 1px solid #a76a35;
+    box-shadow: 0 2px 0 #74421e;
+    z-index: 0;
+}
+
+.play .journey-line::before,
+.play .journey-line::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+
+    width: 10px;
+    height: 10px;
+
+    background: #fff0a5;
+    border: 2px solid #a76a35;
+    transform: rotate(45deg);
+}
+
+.play .journey-line::before {
+    left: 0;
+}
+
+.play .journey-line::after {
+    right: 0;
+}
+
+/* ========================================
+   PLAYER CHARACTER
+======================================== */
+
+.play .hero {
+    position: absolute;
+    z-index: 5;
+    left: 5vw;
+    top: calc(73.5% - 170px);
+
+    width: 130px;
+    height: 170px;
+
+    background-image: url("image/item/raka-run-sprite.webp");
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+    background-position: 0 0;
+
+    image-rendering: pixelated;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Animasi berlari */
+.play .hero.running {
+    animation: hero-run 0.42s steps(3, end) infinite;
+}
+
+/* Pose melompat */
+.play .hero.jumping {
+    animation: none;
+    background-position: 0 0;
+}
+
+.back {
+ position: absolute;
+    top: 2rem;          /* Jarak dari atas layar */
+    left: 3rem;         /* Jarak dari kiri layar */
+}
+
+.back a {
+  text-decoration: none;
+  font-size: 2.5rem;
+  transition: 0.25s;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 
+    2px 0 0 #000,
+    -2px 0 0 #000,
+    0 2px 0 #000,
+    0 -2px 0 #000,
+    2px 2px 0 #000,
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000;
+}
+
+.back a:hover {
+color: purple;
+text-shadow:
+        2px 0 0 #fff,
+    -2px 0 0 #fff,
+    0 2px 0 #fff,
+    0 -2px 0 #fff,
+    2px 2px 0 #fff,
+    -2px -2px 0 #fff,
+    2px -2px 0 #fff,
+    -2px 2px 0 #fff;
+}
+
+
+@keyframes hero-run {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 100% 0;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE — MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+    .play .milestone {
+        width: 44vw;
+        padding: 12px 10px;
+        top: 21%;
+        min-height: 190px;
+    }
+
+    .play .milestone p {
+        font-size: 12px;
+    }
+
+    .play .milestone h2 {
+        font-size: 14px;
+    }
+
+    .play .milestone img {
+        height: 65px;
+    }
+
+    body.play > .journey-heading {
+        top: 5vh !important;
+    }
+
+    .play .hero {
+        width: 100px;
+        height: 138px;
+        top: calc(73.5% - 138px);
+    }
+}
+
+/* ========================================
+   V2 — responsif, kartu menyala, kontrol sentuh
+======================================== */
+
+body.play {
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.play .game-screen {
+  touch-action: none;
+}
+
+.play .world {
+  --pad: 4vw;
+  --card-w: 27vw;
+  --step: 35vw;
+  width: 400vw;
+}
+
+.play .landscape {
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+}
+
+.play .milestone {
+  left: calc(
+    var(--pad) + var(--i, 0) * var(--step)
+  );
+  width: var(--card-w);
+  transition: opacity .5s, filter .5s, transform .5s;
+}
+
+.play .journey-line {
+  left: calc(
+    var(--pad) + var(--card-w) - .5vw
+    + var(--i, 0) * var(--step)
+  );
+  width: calc(var(--step) - var(--card-w));
+}
+
+.play .milestone.lit {
+  opacity: 1;
+  filter: none;
+  transform: translateY(-4px);
+}
+
+.play .controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100000;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  box-sizing: border-box;
+  padding: 0 max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.play .dpad {
+  display: flex;
+  gap: 14px;
+}
+
+.play .ctl {
+  pointer-events: auto;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 4px solid #4b261b;
+  outline: 3px solid #e6b65a;
+  border-radius: 16px;
+  background: linear-gradient(#b9652e, #783518);
+  color: #fff7d8;
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  box-shadow: 0 5px 0 #422019;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.play .ctl.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #422019;
+  filter: brightness(1.18);
+}
+
+.play .ctl-jump {
+  width: 70px;
+  height: 70px;
+
+}
+
+.play .hint {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100000;
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 10px;
+  color: #fff7d8;
+  background: rgba(0, 0, 0, .55);
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  .play .controls {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .play .hint {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .play .world {
+    --pad: 6vw;
+    --card-w: 62vw;
+    --step: 72vw;
+    width: calc(var(--pad) + var(--step) * 8 + 30vw);
+  }
+
+  .back {
+    top: 1rem;
+    left: 1rem;
+  }
+
+  .back a {
+    font-size: 2rem;
+  }
+
+  body.play > .journey-heading {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+
+  .play .journey-heading::before,
+  .play .journey-heading::after {
+    display: none;
+  }
+}
+
+@media (max-height: 520px) {
+  .play .milestone {
+    top: 14%;
+    min-height: 0;
+    padding: 12px 10px;
+  }
+
+  .play .milestone img {
+    height: 44px;
+    margin: 4px auto 6px;
+  }
+
+  .play .milestone h2 {
+    font-size: 12px;
+    margin: 4px 0 6px;
+  }
+
+  .play .milestone p {
+    font-size: 11px;
+  }
+
+  .play .year {
+    font-size: 10px;
+    padding: 6px 10px;
+    top: -14px;
+  }
+
+  .play .hero {
+    width: 78px;
+    height: 108px;
+  }
+
+  body.play > .journey-heading {
+    top: 2vh !important;
+    font-size: 11px;
+    padding: 8px 14px;
+  }
+
+  .back {
+    top: .6rem;
+    left: .8rem;
+  }
+
+  .play .ctl {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+  }
+
+  .play .ctl-jump {
+    width: 68px;
+    height: 68px;
+  }
+}
+/* FIX BACKGROUND PLAY MOBILE */
+@media (max-width: 650px) {
+    .play .game-screen {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .play .world {
+        height: 100%;
+    }
+
+    .play .landscape {
+        width: 100%;
+        height: 100%;
+
+        background-size: auto 100%;
+        background-position: left bottom;
+        background-repeat: repeat-x;
+    }
+}
